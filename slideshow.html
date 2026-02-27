@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<title>Slideshow Chào Mừng</title>
+
+<style>
+body{
+  margin:0;
+  overflow:hidden;
+  font-family:Arial, sans-serif;
+  background:linear-gradient(to top,#bde0fe,#ffffff);
+}
+
+/* ================= SAO ================= */
+.star{
+  position:absolute;
+  width:4px;
+  height:4px;
+  background:white;
+  border-radius:50%;
+  animation:twinkle 2s infinite ease-in-out;
+  z-index:0;
+}
+@keyframes twinkle{
+  0%{opacity:0.2;}
+  50%{opacity:1;}
+  100%{opacity:0.2;}
+}
+
+/* ================= MÂY ================= */
+.cloud{
+  position:absolute;
+  background:white;
+  border-radius:50%;
+  opacity:0.85;
+  animation:cloudMove linear infinite;
+  z-index:1;
+}
+.cloud::before,
+.cloud::after{
+  content:"";
+  position:absolute;
+  background:white;
+  border-radius:50%;
+}
+.cloud::before{
+  width:60%;
+  height:60%;
+  top:-30%;
+  left:15%;
+}
+.cloud::after{
+  width:50%;
+  height:50%;
+  top:-20%;
+  right:15%;
+}
+@keyframes cloudMove{
+  from{ transform:translateX(-200px);}
+  to{ transform:translateX(120vw);}
+}
+
+/* ================= CONTAINER ================= */
+.slideshow{
+  position:relative;
+  width:100vw;
+  height:100vh;
+  z-index:5;
+}
+
+/* ================= BALLOON ================= */
+.balloon{
+  position:absolute;
+  bottom:-300px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  animation:floatUp linear forwards;
+
+  width:170px;
+  margin-left:-85px;
+  z-index:10;
+}
+
+@keyframes floatUp{
+  from{ transform:translateY(0);}
+  to{ transform:translateY(-130vh);}
+}
+
+.circle{
+  width:140px;
+  height:160px;
+  border-radius:50%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  padding:15px;
+  color:white;
+  font-weight:bold;
+  font-size:16px;
+  box-shadow:0 12px 25px rgba(0,0,0,0.25);
+}
+
+.string{
+  width:2px;
+  height:45px;
+  background:#444;
+}
+
+/* ================= RIBBON ================= */
+.ribbon{
+  background: linear-gradient(to bottom,#ff0000,#990000);
+  color:white;
+  padding:16px 14px;
+  font-size:18px;
+  font-weight:bold;
+  border-radius:14px;
+  box-shadow:0 10px 18px rgba(0,0,0,0.35);
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  animation:wave 2s ease-in-out infinite;
+  min-width:110px;
+}
+
+.ribbon span{
+  display:block;
+  margin:4px 0;
+}
+
+@keyframes wave{
+  0%{ transform:rotate(0deg);}
+  50%{ transform:rotate(4deg);}
+  100%{ transform:rotate(0deg);}
+}
+</style>
+</head>
+
+<body>
+
+<div id="slideshow" class="slideshow"></div>
+
+<script>
+
+/* ================= TẠO MÂY ================= */
+for(let i=0;i<6;i++){
+  let cloud=document.createElement("div");
+  cloud.className="cloud";
+  cloud.style.width=(120+Math.random()*180)+"px";
+  cloud.style.height=(60+Math.random()*60)+"px";
+  cloud.style.top=Math.random()*40+"vh";
+  cloud.style.animationDuration=(40+Math.random()*30)+"s";
+  document.body.appendChild(cloud);
+}
+
+/* ================= TẠO SAO ================= */
+for(let i=0;i<70;i++){
+  let star=document.createElement("div");
+  star.className="star";
+  star.style.top=Math.random()*100+"vh";
+  star.style.left=Math.random()*100+"vw";
+  star.style.animationDuration=(1+Math.random()*2)+"s";
+  document.body.appendChild(star);
+}
+
+/* ================= DANH SÁCH ================= */
+let list=JSON.parse(localStorage.getItem("participants"))||[
+  {name:"Nguyễn Văn A",wish:"Chúc bạn thành công"},
+  {name:"Trần Thị B",wish:"Luôn hạnh phúc"},
+  {name:"Lê Văn C",wish:"Vạn sự như ý"},
+  {name:"Phạm D",wish:"Sức khỏe dồi dào"},
+  {name:"Hoàng E",wish:"May mắn nhé"},
+  {name:"Lan Anh",wish:"Hạnh phúc viên mãn"}
+];
+
+let index=0;
+const container=document.getElementById("slideshow");
+
+/* ================= RANDOM MÀU ================= */
+function randomColor(){
+  const colors=[
+    "#ff4d6d","#ff9f1c","#2ec4b6",
+    "#4361ee","#7209b7","#f72585"
+  ];
+  return colors[Math.floor(Math.random()*colors.length)];
+}
+
+/* ================= TÁCH TỪ ================= */
+function formatWish(text){
+  return text.split(" ")
+             .map(word=>`<span>${word}</span>`)
+             .join("");
+}
+
+/* ================= HIỂN THỊ 4 BONG BÓNG ================= */
+function showBatch(){
+
+  const columns = 4;
+  const columnWidth = 100 / columns;
+
+  for(let i=0;i<4;i++){
+
+    if(index >= list.length){
+      index = 0;
+    }
+
+    let person=list[index];
+    let balloon=document.createElement("div");
+    balloon.className="balloon";
+
+    let center = (i + 0.5) * columnWidth;
+    let randomOffset = (Math.random() - 0.5) * 6;
+
+    balloon.style.left = (center + randomOffset) + "%";
+    balloon.style.animationDuration = (14 + Math.random()*6)+"s";
+
+    balloon.innerHTML=`
+      <div class="circle" style="background:${randomColor()}">
+        ${person.name}
+      </div>
+      <div class="string"></div>
+      <div class="ribbon">
+        ${formatWish(person.wish)}
+      </div>
+    `;
+
+    container.appendChild(balloon);
+    index++;
+  }
+
+  setTimeout(showBatch,15000);
+}
+
+showBatch();
+
+</script>
+
+</body>
+</html>

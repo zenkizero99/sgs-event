@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<title>Slideshow Khánh Thành - Company Box</title>
+
+<style>
+body{
+  margin:0;
+  overflow:hidden;
+  background:linear-gradient(to top,#0f2027,#203a43,#2c5364);
+  font-family:"Segoe UI",sans-serif;
+}
+
+/* MÂY */
+.cloud{
+  position:absolute;
+  bottom:-60px;
+  background:white;
+  border-radius:100px;
+  opacity:.25;
+  animation:cloudMove linear infinite;
+}
+@keyframes cloudMove{
+  from{ transform:translateX(-200px);}
+  to{ transform:translateX(120vw);}
+}
+
+/* CONTAINER */
+.balloon-container{
+  position:absolute;
+  bottom:-350px;
+  width:300px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  animation:floatUp linear forwards;
+}
+
+/* ZIGZAG */
+@keyframes floatUp{
+  0%   { transform:translate(-50%,0) translateX(0); }
+  25%  { transform:translate(-50%,-30vh) translateX(-30px); }
+  50%  { transform:translate(-50%,-60vh) translateX(30px); }
+  75%  { transform:translate(-50%,-90vh) translateX(-25px); }
+  100% { transform:translate(-50%,-130vh) translateX(0); }
+}
+
+/* ===== Ô TÊN CÔNG TY ===== */
+.company-box{
+  padding:8px 22px;
+  border-radius:30px;
+  font-weight:bold;
+  font-size:14px;
+  margin-bottom:10px;
+  color:#2c5364;
+  background:linear-gradient(45deg,#ffd700,#fff3b0);
+  box-shadow:0 0 15px rgba(255,215,0,.7);
+  text-align:center;
+  max-width:260px;
+  white-space:nowrap;
+}
+
+/* BALLOON */
+.balloon{
+  width:170px;
+  height:200px;
+  border-radius:50%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  font-weight:bold;
+  color:white;
+  font-size:17px;
+  padding:12px;
+  box-shadow:0 0 25px rgba(255,255,255,.7);
+  position:relative;
+}
+.balloon::before{
+  content:"";
+  position:absolute;
+  top:30px;
+  left:45px;
+  width:45px;
+  height:22px;
+  background:rgba(255,255,255,.4);
+  border-radius:50%;
+  transform:rotate(-20deg);
+}
+
+/* STRING */
+.string{
+  width:3px;
+  height:90px;
+  background:linear-gradient(to bottom,#ffd700,#fff);
+}
+
+/* RIBBON */
+.ribbon{
+  margin-top:-4px;
+  padding:14px 40px;
+  font-weight:bold;
+  color:#fff;
+  font-size:16px;
+  text-align:center;
+  background:linear-gradient(90deg,#b71c1c,#e53935,#b71c1c);
+  border:3px solid gold;
+  border-radius:6px;
+  box-shadow:0 0 20px gold;
+  max-width:260px;
+  word-wrap:break-word;
+}
+
+/* SPARKLE */
+.sparkle{
+  position:absolute;
+  width:4px;
+  height:4px;
+  background:white;
+  border-radius:50%;
+  animation:blink 2s infinite;
+}
+@keyframes blink{
+  0%,100%{opacity:0;}
+  50%{opacity:1;}
+}
+</style>
+</head>
+
+<body>
+
+<script>
+
+/* ===== DANH SÁCH ===== */
+const participants=[
+  {
+    name:"Nguyễn Văn An",
+    company:"CÔNG TY ÁNH DƯƠNG",
+    wish:"Chúc công trình phát triển bền vững và thành công rực rỡ dài lâu"
+  },
+  {
+    name:"Trần Thị Bình",
+    company:"TẬP ĐOÀN THỊNH PHÁT",
+    wish:"Kính chúc buổi khánh thành thành công tốt đẹp và thịnh vượng lâu dài"
+  },
+  {
+    name:"Lê Hoàng Cường",
+    company:"GOLD STAR GROUP",
+    wish:"Chúc dự án vươn xa mạnh mẽ và mang lại giá trị vượt mong đợi"
+  },
+  {
+    name:"Phạm Mỹ Duyên",
+    company:"SUNRISE HOLDING",
+    wish:"Khai trương hồng phát kinh doanh phát đạt và tỏa sáng tương lai"
+  }
+];
+
+const zones=3;
+let zoneBusy=[false,false,false];
+let index=0;
+
+function randomColor(){
+  const colors=[
+    "linear-gradient(135deg,#8e2de2,#4a00e0)",
+    "linear-gradient(135deg,#ff512f,#dd2476)",
+    "linear-gradient(135deg,#f7971e,#ffd200)",
+    "linear-gradient(135deg,#11998e,#38ef7d)",
+    "linear-gradient(135deg,#fc466b,#3f5efb)"
+  ];
+  return colors[Math.floor(Math.random()*colors.length)];
+}
+
+/* MÂY */
+for(let i=0;i<6;i++){
+  const cloud=document.createElement("div");
+  cloud.className="cloud";
+  cloud.style.width=150+Math.random()*200+"px";
+  cloud.style.height=60+Math.random()*60+"px";
+  cloud.style.left=Math.random()*window.innerWidth+"px";
+  cloud.style.animationDuration=40+Math.random()*30+"s";
+  document.body.appendChild(cloud);
+}
+
+/* LẤP LÁNH */
+for(let i=0;i<40;i++){
+  const s=document.createElement("div");
+  s.className="sparkle";
+  s.style.left=Math.random()*window.innerWidth+"px";
+  s.style.top=Math.random()*window.innerHeight+"px";
+  document.body.appendChild(s);
+}
+
+function spawnBalloon(zoneIndex){
+
+  if(zoneBusy[zoneIndex]) return;
+  zoneBusy[zoneIndex]=true;
+
+  const p=participants[index%participants.length];
+  index++;
+
+  const container=document.createElement("div");
+  container.className="balloon-container";
+
+  const zoneWidth = window.innerWidth / zones;
+  const centerX = zoneWidth * zoneIndex + zoneWidth / 2;
+  container.style.left = centerX + "px";
+
+  const duration=26+Math.random()*6;
+  container.style.animationDuration=duration+"s";
+
+  /* COMPANY BOX */
+  const companyBox=document.createElement("div");
+  companyBox.className="company-box";
+  companyBox.innerText=p.company;
+
+  const balloon=document.createElement("div");
+  balloon.className="balloon";
+  balloon.style.background=randomColor();
+  balloon.innerHTML=p.name;
+
+  const string=document.createElement("div");
+  string.className="string";
+
+  const ribbon=document.createElement("div");
+  ribbon.className="ribbon";
+  ribbon.innerText=p.wish;
+
+  container.appendChild(companyBox);
+  container.appendChild(balloon);
+  container.appendChild(string);
+  container.appendChild(ribbon);
+
+  document.body.appendChild(container);
+
+  setTimeout(()=>{
+    container.remove();
+    zoneBusy[zoneIndex]=false;
+  },duration*1000);
+}
+
+setInterval(()=>{
+  for(let i=0;i<zones;i++){
+    spawnBalloon(i);
+  }
+},4000);
+
+</script>
+
+</body>
+</html>

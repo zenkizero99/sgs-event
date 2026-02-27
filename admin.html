@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Danh sách tham gia</title>
+
+<style>
+body{
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg,#1e3c72,#2a5298);
+    color:white;
+    text-align:center;
+    padding:40px;
+}
+
+h2{
+    margin-bottom:30px;
+}
+
+table{
+    margin:auto;
+    border-collapse: collapse;
+    width:80%;
+    background:white;
+    color:black;
+    border-radius:10px;
+    overflow:hidden;
+}
+
+th, td{
+    padding:12px;
+    border-bottom:1px solid #ddd;
+}
+
+th{
+    background:#f4f4f4;
+}
+
+tr:hover{
+    background:#f9f9f9;
+}
+
+button{
+    padding:12px 25px;
+    border:none;
+    border-radius:30px;
+    cursor:pointer;
+    font-weight:bold;
+    font-size:16px;
+    margin-top:25px;
+    transition:0.3s;
+}
+
+.play-btn{
+    background:#00e676;
+}
+
+.play-btn:hover{
+    background:#00c853;
+    transform:scale(1.05);
+}
+
+.empty{
+    margin-top:30px;
+    font-size:18px;
+    opacity:0.8;
+}
+</style>
+</head>
+
+<body>
+
+<h2>📋 Danh sách người tham gia</h2>
+
+<div id="content"></div>
+
+<button class="play-btn" onclick="goToSlide()">▶ PLAY SLIDESHOW</button>
+
+<script>
+
+let participants = JSON.parse(localStorage.getItem("participants")) || [];
+
+const content = document.getElementById("content");
+
+function render(){
+
+    if(participants.length === 0){
+        content.innerHTML = "<div class='empty'>Chưa có người tham gia</div>";
+        return;
+    }
+
+    let html = `
+        <table>
+            <tr>
+                <th>#</th>
+                <th>Họ tên</th>
+                <th>Công ty</th>
+                <th>Lời chúc</th>
+            </tr>
+    `;
+
+    participants.forEach((p,index)=>{
+        html += `
+            <tr>
+                <td>${index+1}</td>
+                <td>${p.name}</td>
+                <td>${p.company}</td>
+                <td>${p.wish}</td>
+            </tr>
+        `;
+    });
+
+    html += "</table>";
+
+    content.innerHTML = html;
+}
+
+function goToSlide(){
+    if(participants.length === 0){
+        alert("Chưa có dữ liệu để trình chiếu!");
+        return;
+    }
+    window.location.href = "slideshow.html";
+}
+
+render();
+
+</script>
+
+</body>
+</html>
